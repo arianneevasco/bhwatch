@@ -1,19 +1,36 @@
 import { useEffect, useState } from "react";
 import api from "./api/client";
+import LoginPage from "./pages/LoginPage";
 
 export default function App() {
-  const [status, setStatus] = useState("Checking the server...");
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get("/health/")
-      .then(() => setStatus("Server connected"))
-      .catch(() => setStatus("Cannot reach the server"));
+    api.get("/auth/me/")
+      .then((response) => setUser(response.data))
+      .catch(() => setUser(null))
+      .finally(() => setLoading(false));
   }, []);
+
+  async function handleLogout() {
+    await api.post("/auth/logout/");
+    setUser(null);
+  }
+
+  if (loading) return <p>Loading...</p>;
 
   return (
     <main>
       <h1>BHWatch</h1>
-      <p>{status}</p>
+      {user ? (
+        <>
+          <p>Signed in as {user.email} ({user.role})</p>
+          <button onClick={handleLogout}>Log out</button>
+        </>
+      ) : (
+        <LoginPage onLogin={setUser} />
+      )}
     </main>
   );
 }

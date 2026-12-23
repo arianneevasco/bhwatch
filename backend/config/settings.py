@@ -136,3 +136,5 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.IsAuthenticated",
     ],
 }
+
+CSRF_TRUSTED_ORIGINS = ["http://localhost:5173"] if DEBUG else []
