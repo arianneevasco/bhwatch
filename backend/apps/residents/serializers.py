@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from apps.households.models import Household
 
-from .models import Resident
+from .models import HealthCondition, LifestyleRecord, Resident
 
 
 class ResidentSerializer(serializers.ModelSerializer):
@@ -26,3 +26,15 @@ class ResidentSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {"relationship": "This household already has a head."})
         return data
+
+
+class HealthConditionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HealthCondition
+        fields = ["id", "name", "date_noted"]
+
+
+class LifestyleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LifestyleRecord
+        fields = ["id", "smoking", "alcohol", "activity", "recorded_at"]

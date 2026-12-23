@@ -1,13 +1,14 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
+from django.conf import settings
 
 from apps.households.models import Household
 
 
 def not_in_future(value):
     if value > timezone.localdate():
-        raise ValidationError("Birthdate cannot be in the future.")
+        raise ValidationError("Date cannot be in the future.")
 
 
 class Resident(models.Model):
@@ -44,3 +45,52 @@ class Resident(models.Model):
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
+
+
+class HealthCondition(models.Model):
+    resident = models.ForeignKey(
+        Resident, on_delete=models.PROTECT, related_name="conditions"
+    )
+    name = models.CharField(max_length=100)
+    date_noted = models.DateField(
+        default=timezone.localdate, validators=[not_in_future]
+    )
+    recorded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+
+    class Meta:
+        ordering = ["-date_noted"]
+
+
+class LifestyleRecord(models.Model):
+    class Habit(models.TextChoices):
+        NOT_ASKED = "not_asked", "Not asked"
+        NEVER = "never", "Never"
+        FORMER = "former", "Former"
+        CURRENT = "current", "Current"
+
+    class Activity(models.TextChoices):
+        NOT_ASKED = "not_asked", "Not asked"
+        ACTIVE = "active", "Active"
+        NOT_ACTIVE = "not_active", "Not active"
+
+    resident = models.ForeignKey(
+        Resident, on_delete=models.PROTECT, related_name="lifestyle_records"
+    )
+    smoking = models.CharField(
+        max_length=10, choices=Habit.choices, default=Habit.NOT_ASKED
+    )
+    alcohol = models.CharField(
+        max_length=10, choices=Habit.choices, default=Habit.NOT_ASKED
+    )
+    activity = models.CharField(
+        max_length=10, choices=Activity.choices, default=Activity.NOT_ASKED
+    )
+    recorded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-recorded_at"]
