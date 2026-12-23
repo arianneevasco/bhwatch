@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../api/client";
+import HealthRecordsPanel from "./HealthRecordsPanel";
 
 const EMPTY = { first_name: "", last_name: "", birthdate: "", sex: "", relationship: "" };
 
@@ -15,6 +16,7 @@ export default function ResidentsPanel({ household }) {
   const [residents, setResidents] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState("");
+  const [selected, setSelected] = useState(null);
 
   useEffect(() => {
     api.get("/residents/", { params: { household: household.id } })
@@ -71,10 +73,13 @@ export default function ResidentsPanel({ household }) {
       <ul>
         {residents.map((r) => (
           <li key={r.id}>
-            {r.first_name} {r.last_name}, {age(r.birthdate)}, {r.sex} ({r.relationship})
+            <button onClick={() => setSelected(r)}>
+              {r.first_name} {r.last_name}, {age(r.birthdate)}, {r.sex} ({r.relationship})
+            </button>
           </li>
         ))}
       </ul>
+      {selected && <HealthRecordsPanel key={selected.id} resident={selected} />}
     </div>
   );
 }
