@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import api from "../api/client";
+import ResidentsPanel from "./ResidentsPanel";
 
 export default function HouseholdsPage() {
   const [households, setHouseholds] = useState([]);
   const [code, setCode] = useState("");
   const [purok, setPurok] = useState("1");
   const [error, setError] = useState("");
+  const [selected, setSelected] = useState(null);
 
   useEffect(() => {
     api.get("/households/")
@@ -49,9 +51,12 @@ export default function HouseholdsPage() {
       {households.length === 0 && <p>No households to show.</p>}
       <ul>
         {households.map((h) => (
-          <li key={h.id}>{h.code} (Purok {h.purok})</li>
+          <li key={h.id}>
+            <button onClick={() => setSelected(h)}>{h.code} (Purok {h.purok})</button>
+          </li>
         ))}
       </ul>
+      {selected && <ResidentsPanel key={selected.id} household={selected} />}
     </section>
   );
 }
