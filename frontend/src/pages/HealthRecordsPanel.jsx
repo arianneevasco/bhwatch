@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../api/client";
+import MeasurementsPanel from "./MeasurementsPanel";
 
 const HABITS = { not_asked: "Not asked", never: "Never", former: "Former", current: "Current" };
 const ACTIVITY = { not_asked: "Not asked", active: "Active", not_active: "Not active" };
@@ -68,6 +69,7 @@ export default function HealthRecordsPanel({ resident }) {
         <p>Latest: smoking {HABITS[latest.smoking]}, alcohol {HABITS[latest.alcohol]},
           activity {ACTIVITY[latest.activity]}</p>
       )}
+      <MeasurementsPanel resident={resident} />
     </div>
   );
 }
