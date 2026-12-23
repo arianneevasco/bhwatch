@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "./api/client";
 import LoginPage from "./pages/LoginPage";
+import HouseholdsPage from "./pages/HouseholdsPage";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -27,6 +28,7 @@ export default function App() {
         <>
           <p>Signed in as {user.email} ({user.role})</p>
           <button onClick={handleLogout}>Log out</button>
+          {user.role === "bhw" && <HouseholdsPage />}
         </>
       ) : (
         <LoginPage onLogin={setUser} />
