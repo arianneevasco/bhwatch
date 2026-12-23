@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "apps.households",
     "apps.residents",
+    "apps.measurements",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
