@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "rest_framework",
     "apps.households",
+    "apps.residents",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
