@@ -9,7 +9,7 @@ const FIELDS = [
   ["muac_cm", "MUAC (cm)", "0.1"],
 ];
 const today = () => new Date().toLocaleDateString("en-CA");
-const blank = () => ({ date_recorded: today(), systolic: "", diastolic: "",
+const blank = () => ({ visit: "", date_recorded: today(), systolic: "", diastolic: "",
   height_cm: "", weight_kg: "", muac_cm: "" });
 
 export default function MeasurementsPanel({ resident }) {
@@ -17,6 +17,13 @@ export default function MeasurementsPanel({ resident }) {
   const [rows, setRows] = useState([]);
   const [form, setForm] = useState(blank);
   const [error, setError] = useState("");
+  const [visits, setVisits] = useState([]);
+
+  useEffect(() => {
+    api.get("/visits/", { params: { household: resident.household } })
+      .then((response) => setVisits(response.data))
+      .catch(() => setError("Could not load visits."));
+  }, [resident.household]);
 
   useEffect(() => {
     api.get(url)
@@ -46,6 +53,10 @@ export default function MeasurementsPanel({ resident }) {
     <div>
       <h4>Measurements</h4>
       <form onSubmit={handleSubmit}>
+        <p><label>Visit <select name="visit" value={form.visit} onChange={change}>
+          <option value="">No linked visit</option>
+          {visits.map((v) => <option key={v.id} value={v.id}>{v.date}: {v.purpose}</option>)}
+        </select></label></p>
         <p><label>Date <input type="date" name="date_recorded" max={today()}
           value={form.date_recorded} onChange={change} required /></label></p>
         {FIELDS.map(([name, label, step]) => (
@@ -62,7 +73,7 @@ export default function MeasurementsPanel({ resident }) {
         <tbody>
           {[...rows].reverse().map((r) => (
             <tr key={r.id}>
-              <td>{r.date_recorded}</td>
+              <td>{r.date_recorded}{r.visit && " (visit)"}</td>
               <td>{r.systolic ? `${r.systolic}/${r.diastolic}` : "-"}</td>
               <td>{r.height_cm ?? "-"}</td>
               <td>{r.weight_kg ?? "-"}</td>
