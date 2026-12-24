@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "apps.residents",
     "apps.measurements",
     "apps.visits",
+    "apps.audit",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -58,6 +59,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "apps.audit.middleware.AuditMiddleware",
 ]
 
 ROOT_URLCONF = 'config.urls'
