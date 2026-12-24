@@ -18,4 +18,5 @@ urlpatterns = [
     path("api/households/", include("apps.households.urls")),
     path("api/residents/", include("apps.residents.urls")),
     path("api/", include("apps.measurements.urls")),
+    path("api/", include("apps.visits.urls")),
 ]
