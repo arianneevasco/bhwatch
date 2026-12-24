@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.measurements",
     "apps.visits",
     "apps.audit",
+    "apps.activation",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -144,3 +145,5 @@ REST_FRAMEWORK = {
 }
 
 CSRF_TRUSTED_ORIGINS = ["http://localhost:5173"] if DEBUG else []
+
+ACTIVATION_CODE_DAYS = 7  # Temporary. BHWs to confirm.
