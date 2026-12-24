@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../api/client";
 import ResidentsPanel from "./ResidentsPanel";
+import VisitsPanel from "./VisitsPanel";
 
 export default function HouseholdsPage() {
   const [households, setHouseholds] = useState([]);
@@ -56,6 +57,7 @@ export default function HouseholdsPage() {
           </li>
         ))}
       </ul>
+      {selected && <VisitsPanel key={`visits-${selected.id}`} household={selected} />}
       {selected && <ResidentsPanel key={selected.id} household={selected} />}
     </section>
   );
