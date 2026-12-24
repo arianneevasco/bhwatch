@@ -15,6 +15,9 @@ def between(low, high):
 class HealthMeasurement(models.Model):
     resident = models.ForeignKey(
         Resident, on_delete=models.PROTECT, related_name="measurements")
+    visit = models.ForeignKey(
+        "visits.Visit", on_delete=models.PROTECT, null=True, blank=True,
+        related_name="measurements")
     date_recorded = models.DateField(
         default=timezone.localdate, validators=[not_in_future])
     # Limits only catch typing mistakes. They are not clinical thresholds.
