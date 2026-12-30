@@ -9,3 +9,11 @@ class IsBHW(BasePermission):
     def has_permission(self, request, view):
         user = request.user
         return user.is_authenticated and user.role == User.Role.BHW
+
+
+class IsResident(BasePermission):
+    message = "Only resident accounts can do this."
+
+    def has_permission(self, request, view):
+        user = request.user
+        return user.is_authenticated and user.role == User.Role.RESIDENT
