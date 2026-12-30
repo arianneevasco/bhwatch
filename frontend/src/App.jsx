@@ -3,10 +3,12 @@ import api from "./api/client";
 import LoginPage from "./pages/LoginPage";
 import HouseholdsPage from "./pages/HouseholdsPage";
 import AuditLogPanel from "./pages/AuditLogPanel";
+import ActivationPage from "./pages/ActivationPage";
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [activating, setActivating] = useState(false);
 
   useEffect(() => {
     api.get("/auth/me/")
@@ -33,7 +35,14 @@ export default function App() {
           {user.role === "bhw" && <AuditLogPanel />}
         </>
       ) : (
-        <LoginPage onLogin={setUser} />
+        activating ? (
+          <ActivationPage onBack={() => setActivating(false)} />
+        ) : (
+          <>
+            <LoginPage onLogin={setUser} />
+            <p><button onClick={() => setActivating(true)}>Activate my account</button></p>
+          </>
+        )
       )}
     </main>
   );
