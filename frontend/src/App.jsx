@@ -5,6 +5,7 @@ import HouseholdsPage from "./pages/HouseholdsPage";
 import AuditLogPanel from "./pages/AuditLogPanel";
 import ActivationPage from "./pages/ActivationPage";
 import ActivationReviewPanel from "./pages/ActivationReviewPanel";
+import MyRecordsPage from "./pages/MyRecordsPage";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -35,6 +36,7 @@ export default function App() {
           {user.role === "bhw" && <ActivationReviewPanel />}
           {user.role === "bhw" && <HouseholdsPage />}
           {user.role === "bhw" && <AuditLogPanel />}
+          {user.role === "resident" && <MyRecordsPage />}
         </>
       ) : (
         activating ? (
