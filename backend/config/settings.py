@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.activation",
     "apps.concerns",
+    "apps.alerts",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -148,3 +149,5 @@ REST_FRAMEWORK = {
 CSRF_TRUSTED_ORIGINS = ["http://localhost:5173"] if DEBUG else []
 
 ACTIVATION_CODE_DAYS = 7  # Temporary. BHWs to confirm.
+
+ALLOW_TEST_RULES = DEBUG  # TEST ONLY rules never run in production
