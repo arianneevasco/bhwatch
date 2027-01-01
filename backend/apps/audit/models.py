@@ -8,7 +8,7 @@ class AuditLog(models.Model):
     action = models.CharField(max_length=10)
     path = models.CharField(max_length=200)
     object_id = models.PositiveIntegerField(null=True, blank=True)
-    status = models.CharField(max_length=10, blank=True)
+    status = models.CharField(max_length=20, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
