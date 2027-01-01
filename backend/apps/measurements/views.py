@@ -1,7 +1,11 @@
+from apps.alerts.engine import evaluate
+from apps.alerts.serializers import BhwMeasurementSerializer
 from apps.residents.views import ResidentRecordList
-
-from .serializers import MeasurementSerializer
 
 
 class MeasurementList(ResidentRecordList):
-    serializer_class = MeasurementSerializer
+    serializer_class = BhwMeasurementSerializer
+
+    def perform_create(self, serializer):
+        super().perform_create(serializer)
+        evaluate(serializer.instance)

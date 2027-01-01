@@ -34,3 +34,17 @@ def evaluate(measurement):
             value=getattr(measurement, rule.metric))
         for rule in strictest.values()
     ]
+
+
+def metrics_without_rule(measurement):
+    """Recorded values that no active rule for this age could check."""
+    age = age_on(measurement.resident.birthdate, measurement.date_recorded)
+    rules = AlertRule.objects.filter(active=True)
+    if not settings.ALLOW_TEST_RULES:
+        rules = rules.exclude(is_test=True)
+    covered = {rule.metric for rule in rules if rule.covers_age(age)}
+    return [
+        metric.label for metric in AlertRule.Metric
+        if getattr(measurement, metric.value) is not None
+        and metric.value not in covered
+    ]
