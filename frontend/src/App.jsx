@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import api from "./api/client";
 import LoginPage from "./pages/LoginPage";
 import HouseholdsPage from "./pages/HouseholdsPage";
+import PriorityPanel from "./pages/PriorityPanel";
 import AuditLogPanel from "./pages/AuditLogPanel";
 import ActivationPage from "./pages/ActivationPage";
 import ActivationReviewPanel from "./pages/ActivationReviewPanel";
@@ -39,6 +40,7 @@ export default function App() {
           {user.role === "bhw" && <ActivationReviewPanel />}
           {user.role === "bhw" && <RequestsPanel />}
           {user.role === "bhw" && <AlertsPanel />}
+          {user.role === "bhw" && <PriorityPanel />}
           {user.role === "bhw" && <HouseholdsPage />}
           {user.role === "bhw" && <AuditLogPanel />}
           {user.role === "resident" && <MyRecordsPage />}
