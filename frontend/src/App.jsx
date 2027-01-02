@@ -8,6 +8,7 @@ import ActivationReviewPanel from "./pages/ActivationReviewPanel";
 import MyRecordsPage from "./pages/MyRecordsPage";
 import MyRequestsPanel from "./pages/MyRequestsPanel";
 import RequestsPanel from "./pages/RequestsPanel";
+import AlertsPanel from "./pages/AlertsPanel";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -37,6 +38,7 @@ export default function App() {
           <button onClick={handleLogout}>Log out</button>
           {user.role === "bhw" && <ActivationReviewPanel />}
           {user.role === "bhw" && <RequestsPanel />}
+          {user.role === "bhw" && <AlertsPanel />}
           {user.role === "bhw" && <HouseholdsPage />}
           {user.role === "bhw" && <AuditLogPanel />}
           {user.role === "resident" && <MyRecordsPage />}

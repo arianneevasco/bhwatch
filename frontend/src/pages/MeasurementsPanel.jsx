@@ -17,6 +17,7 @@ export default function MeasurementsPanel({ resident }) {
   const [rows, setRows] = useState([]);
   const [form, setForm] = useState(blank);
   const [error, setError] = useState("");
+  const [note, setNote] = useState("");
   const [visits, setVisits] = useState([]);
 
   useEffect(() => {
@@ -37,7 +38,13 @@ export default function MeasurementsPanel({ resident }) {
     const filled = Object.fromEntries(
       Object.entries(form).filter(([, value]) => value !== ""));
     try {
-      await api.post(url, filled);
+      setNote("");
+      const { data } = await api.post(url, filled);
+      const lines = data.alerts.map((level) => `Alert: ${level}.`);
+      if (data.no_rule_for.length) {
+        lines.push(`No applicable rule is configured for: ${data.no_rule_for.join(", ")}.`);
+      }
+      setNote(lines.join(" "));
       setForm(blank());
       setRows((await api.get(url)).data);
     } catch (err) {
@@ -66,6 +73,7 @@ export default function MeasurementsPanel({ resident }) {
         <button type="submit">Save measurements</button>
       </form>
       {error && <p role="alert">{error}</p>}
+      {note && <p role="status">{note}</p>}
       <table style={{ margin: "1rem auto" }}>
         <thead>
           <tr><th>Date</th><th>BP</th><th>Height</th><th>Weight</th><th>MUAC</th><th>BMI</th></tr>
