@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "apps.activation",
     "apps.concerns",
     "apps.alerts",
+    "apps.priority",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
